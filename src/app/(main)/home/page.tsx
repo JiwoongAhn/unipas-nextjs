@@ -24,7 +24,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#F2F4F6]">
       {/* 상단 헤더 */}
-      <div className="bg-white px-5 pt-14 pb-5">
+      <div className="bg-white px-5 pt-5 pb-5">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs text-[#8B95A1]">2026年4月7日 火曜日</p>
