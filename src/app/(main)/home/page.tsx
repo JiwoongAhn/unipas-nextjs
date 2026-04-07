@@ -1,20 +1,14 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 
-// 오늘 수업 더미 데이터
 const todayClasses = [
-  { id: 1, name: "経営学概論", time: "09:00 - 10:30", room: "A101", color: "#3182F6" },
-  { id: 2, name: "日本語表現", time: "10:40 - 12:10", room: "B203", color: "#05C072" },
-  { id: 3, name: "国際関係論", time: "13:00 - 14:30", room: "C305", color: "#FF8A00" },
+  { id: 1, name: "経営学概論", time: "09:00 - 10:30", room: "A101", color: "#C9A84C" },
+  { id: 2, name: "日本語表現", time: "10:40 - 12:10", room: "B203", color: "#B76E79" },
+  { id: 3, name: "国際関係論", time: "13:00 - 14:30", room: "C305", color: "#E8E8E8" },
 ];
-
-// 마감 임박 과제 더미 데이터
 const urgentAssignments = [
-  { id: 1, subject: "経営学概論", title: "第3回レポート", dday: "D-1", status: "urgent" },
-  { id: 2, subject: "日本語表現", title: "プレゼン資料", dday: "D-3", status: "warning" },
+  { id: 1, subject: "経営学概論", title: "第3回レポート", dday: "D-1" },
+  { id: 2, subject: "日本語表現", title: "プレゼン資料", dday: "D-3" },
 ];
-
-// 최신 커뮤니티 글 더미 데이터
 const recentPosts = [
   { id: 1, category: "質問", title: "前期試験の過去問ってどこで手に入る？", likes: 12, comments: 8 },
   { id: 2, category: "全体", title: "学食の新メニュー食べた人いる？めちゃうまかった", likes: 34, comments: 21 },
@@ -22,147 +16,81 @@ const recentPosts = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#F2F4F6]">
-      {/* 상단 헤더 */}
-      <div className="bg-white px-5 pt-14 pb-5">
+    <div className="min-h-screen" style={{ background: "#0A0A0A" }}>
+      <div className="px-5 pt-14 pb-6" style={{ background: "#111111", borderBottom: "1px solid rgba(201,168,76,0.2)" }}>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-[#8B95A1]">2026年4月7日 火曜日</p>
-            <h1 className="text-xl font-bold text-[#191F28] mt-1">
-              おはようございます 👋
-            </h1>
-            <p className="text-sm text-[#8B95A1]">國士舘大学</p>
+            <p className="text-xs tracking-widest" style={{ color: "#9A8F7E" }}>2026年4月7日 火曜日</p>
+            <h1 className="text-xl font-light mt-2 tracking-wide" style={{ color: "#F5F0E0", fontFamily: "Georgia, serif" }}>おはようございます</h1>
+            <p className="text-xs mt-1 tracking-wider" style={{ color: "#C9A84C" }}>國士舘大学</p>
           </div>
-          {/* 프로필 아바타 */}
-          <div className="w-11 h-11 rounded-full bg-[#EBF3FE] flex items-center justify-center">
-            <span className="text-base font-bold text-[#3182F6]">A</span>
+          <div className="w-11 h-11 flex items-center justify-center" style={{ border: "1px solid #C9A84C" }}>
+            <span className="text-base font-medium" style={{ color: "#C9A84C" }}>A</span>
           </div>
         </div>
       </div>
 
-      <div className="px-4 py-4 space-y-4">
-        {/* 오늘의 수업 섹션 */}
+      <div className="px-4 py-5 space-y-5">
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base font-bold text-[#191F28]">今日の授業</h2>
-            <Link href="/timetable" className="text-xs text-[#3182F6] font-medium">
-              すべて見る
-            </Link>
+            <h2 className="text-xs font-medium tracking-widest uppercase" style={{ color: "#C9A84C" }}>今日の授業</h2>
+            <Link href="/timetable" className="text-xs tracking-wider" style={{ color: "#9A8F7E" }}>すべて →</Link>
           </div>
-
           <div className="space-y-2">
             {todayClasses.map((cls) => (
-              <div key={cls.id} className="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-4">
-                <div
-                  className="w-1 self-stretch rounded-full"
-                  style={{ backgroundColor: cls.color }}
-                />
+              <div key={cls.id} className="p-4 flex items-center gap-4" style={{ background: "#161616", border: "1px solid rgba(201,168,76,0.15)" }}>
+                <div className="w-0.5 self-stretch" style={{ backgroundColor: cls.color }} />
                 <div className="flex-1">
-                  <p className="font-semibold text-sm text-[#191F28]">{cls.name}</p>
-                  <p className="text-xs text-[#8B95A1] mt-0.5">{cls.time} · {cls.room}</p>
+                  <p className="font-medium text-sm" style={{ color: "#F5F0E0", fontFamily: "Georgia, serif" }}>{cls.name}</p>
+                  <p className="text-xs mt-0.5" style={{ color: "#9A8F7E" }}>{cls.time} · {cls.room}</p>
                 </div>
-                <div
-                  className="text-xs font-medium px-2.5 py-1 rounded-lg"
-                  style={{ backgroundColor: cls.color + "15", color: cls.color }}
-                >
-                  進行中
-                </div>
+                <span className="text-xs px-2.5 py-1" style={{ color: "#C9A84C", border: "1px solid rgba(201,168,76,0.4)" }}>進行中</span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 마감 임박 과제 섹션 */}
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base font-bold text-[#191F28]">
-              締切が近い課題
-              <span className="ml-2 text-xs font-medium text-[#F04438] bg-[#FFF0EE] px-2 py-0.5 rounded-full">
-                {urgentAssignments.length}件
-              </span>
-            </h2>
-            <Link href="/assignments" className="text-xs text-[#3182F6] font-medium">
-              すべて見る
-            </Link>
+            <h2 className="text-xs font-medium tracking-widest uppercase" style={{ color: "#C9A84C" }}>締切が近い課題</h2>
+            <Link href="/assignments" className="text-xs" style={{ color: "#9A8F7E" }}>すべて →</Link>
           </div>
-
           <div className="space-y-2">
-            {urgentAssignments.map((assignment) => (
-              <div key={assignment.id} className="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+            {urgentAssignments.map((a) => (
+              <div key={a.id} className="p-4 flex items-center justify-between" style={{ background: "#161616", border: "1px solid rgba(201,168,76,0.15)" }}>
                 <div>
-                  <p className="text-xs text-[#8B95A1]">{assignment.subject}</p>
-                  <p className="font-semibold text-sm text-[#191F28] mt-0.5">{assignment.title}</p>
+                  <p className="text-xs" style={{ color: "#9A8F7E" }}>{a.subject}</p>
+                  <p className="font-medium text-sm mt-0.5" style={{ color: "#F5F0E0" }}>{a.title}</p>
                 </div>
-                <div
-                  className="text-sm font-bold px-3 py-1.5 rounded-xl"
-                  style={{
-                    backgroundColor: assignment.status === "urgent" ? "#FFF0EE" : "#FFF8EC",
-                    color: assignment.status === "urgent" ? "#F04438" : "#FF8A00",
-                  }}
-                >
-                  {assignment.dday}
-                </div>
+                <span className="text-sm font-bold px-3 py-1.5" style={{ color: "#C9A84C", border: "1px solid #C9A84C" }}>{a.dday}</span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 최신 커뮤니티 섹션 */}
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base font-bold text-[#191F28]">掲示板</h2>
-            <Link href="/community" className="text-xs text-[#3182F6] font-medium">
-              すべて見る
-            </Link>
+            <h2 className="text-xs font-medium tracking-widest uppercase" style={{ color: "#C9A84C" }}>掲示板</h2>
+            <Link href="/community" className="text-xs" style={{ color: "#9A8F7E" }}>すべて →</Link>
           </div>
-
           <div className="space-y-2">
             {recentPosts.map((post) => (
-              <Link
-                key={post.id}
-                href={`/community/${post.id}`}
-                className="block bg-white rounded-2xl p-4 shadow-sm"
-              >
-                <div className="flex items-start gap-2">
-                  <Badge
-                    variant="secondary"
-                    className="text-xs shrink-0 bg-[#EBF3FE] text-[#3182F6] border-0"
-                  >
-                    {post.category}
-                  </Badge>
-                  <p className="text-sm text-[#191F28] font-medium leading-snug line-clamp-2">
-                    {post.title}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 mt-2">
-                  <span className="text-xs text-[#8B95A1] flex items-center gap-1">
-                    ❤️ {post.likes}
-                  </span>
-                  <span className="text-xs text-[#8B95A1] flex items-center gap-1">
-                    💬 {post.comments}
-                  </span>
-                </div>
+              <Link key={post.id} href={`/community/${post.id}`}
+                className="block p-4" style={{ background: "#161616", border: "1px solid rgba(201,168,76,0.15)" }}>
+                <span className="text-xs px-2 py-0.5" style={{ color: "#C9A84C", border: "1px solid rgba(201,168,76,0.4)" }}>{post.category}</span>
+                <p className="text-sm mt-2 leading-snug" style={{ color: "#F5F0E0", fontFamily: "Georgia, serif" }}>{post.title}</p>
+                <p className="text-xs mt-2" style={{ color: "#9A8F7E" }}>♥ {post.likes} · ✦ {post.comments}</p>
               </Link>
             ))}
           </div>
         </section>
 
-        {/* 학교 정보 바로가기 */}
         <section>
-          <h2 className="text-base font-bold text-[#191F28] mb-3">学校情報</h2>
+          <h2 className="text-xs font-medium tracking-widest uppercase mb-3" style={{ color: "#C9A84C" }}>学校情報</h2>
           <div className="grid grid-cols-2 gap-2">
-            {[
-              { label: "お知らせ", icon: "📢" },
-              { label: "学事日程", icon: "📅" },
-              { label: "シラバス", icon: "📖" },
-              { label: "ポータル", icon: "🏫" },
-            ].map((item) => (
-              <button
-                key={item.label}
-                className="bg-white rounded-2xl p-4 shadow-sm flex items-center gap-3 text-left"
-              >
-                <span className="text-xl">{item.icon}</span>
-                <span className="text-sm font-medium text-[#191F28]">{item.label}</span>
+            {["お知らせ", "学事日程", "シラバス", "ポータル"].map((label) => (
+              <button key={label} className="p-4 text-left" style={{ background: "#161616", border: "1px solid rgba(201,168,76,0.15)" }}>
+                <span className="text-sm" style={{ color: "#F5F0E0", fontFamily: "Georgia, serif" }}>{label}</span>
               </button>
             ))}
           </div>
