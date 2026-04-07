@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Claude Code
+.claude/
+
+# Git worktrees (디자인 시안용)
+/worktree/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
